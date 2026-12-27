@@ -1,0 +1,7 @@
+{
+    "name": "Lap_Count_Selection",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/SrBananaMan/MK64RecompMods",
+    "description": "Select the lap count for Grand Prix and VS races.",
+    "dependencies": []
+}

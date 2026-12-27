@@ -1,0 +1,7 @@
+{
+    "name": "Custom_Item_Rules",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/SrBananaMan/MK64RecompMods",
+    "description": "Adjust the frequency of each item in the mod options.",
+    "dependencies": []
+}

@@ -1,0 +1,29 @@
+[manifest]
+id = "lap_count_selection"
+version = "1.0.0"
+display_name = "Lap Count Selection"
+description = "Choose how many laps to race in Grand Prix and VS."
+short_description = "Customize the race lap count."
+authors = ["SrBananaMan"]
+game_id = "mk64"
+minimum_recomp_version = "0.0.9"
+dependencies = []
+native_libraries = []
+
+[[manifest.config_options]]
+id = "lap_count"
+name = "Lap Count"
+description = "Number of laps in Grand Prix and VS. Applies when loading the race."
+type = "Number"
+min = 1
+max = 9
+step = 1
+precision = 0
+default = 3
+
+[inputs]
+elf_path = "../../build/packages/LapCountSelection/mod.elf"
+mod_filename = "LapCountSelection"
+func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
+data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
+additional_files = []

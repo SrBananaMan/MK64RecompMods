@@ -1,0 +1,18 @@
+[manifest]
+id = "quick_restart"
+version = "1.0.0"
+display_name = "QuickRestart"
+description = "Adds a Restart Race option to the Grand Prix and VS pause menus. Do it without losing your previous races' progress."
+short_description = "Restart the current race from the pause menu."
+authors = ["SrBananaMan"]
+game_id = "mk64"
+minimum_recomp_version = "0.0.9"
+dependencies = []
+native_libraries = []
+
+[inputs]
+elf_path = "../../build/packages/QuickRestart/mod.elf"
+mod_filename = "QuickRestart"
+func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
+data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
+additional_files = []

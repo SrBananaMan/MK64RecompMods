@@ -1,0 +1,26 @@
+[manifest]
+id = "mirrored_mode"
+version = "1.0.0"
+display_name = "Mirrored Mode"
+description = "Mirror all Grand Prix and VS tracks at any CC."
+short_description = "Mirror tracks at any CC."
+authors = ["SrBananaMan"]
+game_id = "mk64"
+minimum_recomp_version = "0.0.9"
+dependencies = []
+native_libraries = []
+
+[[manifest.config_options]]
+id = "mirrored_mode"
+name = "Mirrored Tracks"
+description = "Enable or disable mirrored tracks. Only takes effect when loading the race."
+type = "Enum"
+options = ["Off", "On"]
+default = "On"
+
+[inputs]
+elf_path = "../../build/packages/MirroredMode/mod.elf"
+mod_filename = "MirroredMode"
+func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
+data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
+additional_files = []

@@ -1,0 +1,183 @@
+[manifest]
+id = "custom_item_rules"
+version = "1.0.0"
+display_name = "Custom Item Rules"
+description = "Customize the frequency of each item in the mod options."
+short_description = "Adjust individual item frequencies."
+authors = ["SrBananaMan"]
+game_id = "mk64"
+minimum_recomp_version = "0.0.9"
+dependencies = []
+native_libraries = []
+
+[[manifest.config_options]]
+id = "banana"
+name = "Banana"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "banana_bunch"
+name = "Banana Bunch"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "green_shell"
+name = "Green Shell"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "triple_green_shell"
+name = "Triple Green Shells"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "red_shell"
+name = "Red Shell"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "triple_red_shell"
+name = "Triple Red Shells"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "blue_shell"
+name = "Spiny Shell"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "lightning"
+name = "Lightning"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "fake_item_box"
+name = "Fake Item Box"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "star"
+name = "Star"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "boo"
+name = "Boo"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "mushroom"
+name = "Mushroom"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "double_mushroom"
+name = "Double Mushrooms"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "triple_mushroom"
+name = "Triple Mushrooms"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[[manifest.config_options]]
+id = "golden_mushroom"
+name = "Golden Mushroom"
+description = "-1: default, 0: disabled, 1-100: relative frequency."
+type = "Number"
+min = -1
+max = 100
+step = 1
+precision = 0
+default = -1
+
+[inputs]
+elf_path = "../../build/packages/CustomItemRules/mod.elf"
+mod_filename = "CustomItemRules"
+func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
+data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
+additional_files = []

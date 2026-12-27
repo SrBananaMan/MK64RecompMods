@@ -1,0 +1,18 @@
+[manifest]
+id = "look_behind"
+version = "1.0.0"
+display_name = "Look Behind"
+description = "Hold C-Down to look behind your kart. Release it to return to the normal camera."
+short_description = "Hold C-Down to look behind you."
+authors = ["SrBananaMan"]
+game_id = "mk64"
+minimum_recomp_version = "0.0.9"
+dependencies = []
+native_libraries = []
+
+[inputs]
+elf_path = "../../build/packages/LookBehind/mod.elf"
+mod_filename = "LookBehind"
+func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
+data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
+additional_files = []

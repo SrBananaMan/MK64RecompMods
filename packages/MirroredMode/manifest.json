@@ -1,0 +1,7 @@
+{
+    "name": "Mirrored_Mode",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/SrBananaMan/MK64RecompMods",
+    "description": "Mirror all Grand Prix and VS tracks at any CC.",
+    "dependencies": []
+}

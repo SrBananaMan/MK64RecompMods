@@ -1,0 +1,7 @@
+{
+    "name": "Look_Behind",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/SrBananaMan/MK64RecompMods",
+    "description": "Hold C-Down to look behind you while racing.",
+    "dependencies": []
+}

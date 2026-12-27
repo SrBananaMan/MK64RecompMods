@@ -1,0 +1,88 @@
+name: Build Mods
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      mods: ${{ steps.packages.outputs.mods }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Discover packages
+        id: packages
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          print("mods=" + json.dumps(sorted(p.parent.name for p in Path("packages").glob("*/mod.toml"))))
+          PY
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Checkout N64Recomp
+        uses: actions/checkout@v4
+        with:
+          repository: N64Recomp/N64Recomp
+          ref: 2b6f05688de2abc7d86da5b4a89b84c2c6acbabe
+          submodules: recursive
+          path: N64Recomp
+
+      - name: Build RecompModTool
+        run: |
+          cmake -S N64Recomp -B N64Recomp/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build N64Recomp/build --target RecompModTool -j "$(nproc)"
+          cp N64Recomp/build/RecompModTool .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RecompModTool
+          path: RecompModTool
+
+  build-mods:
+    needs: prepare
+    if: needs.prepare.outputs.mods != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: ${{ fromJSON(needs.prepare.outputs.mods) }}
+    name: Build ${{ matrix.mod }}
+    env:
+      MOD: ${{ matrix.mod }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install LLVM
+        run: sudo apt-get update && sudo apt-get install -y clang-18 lld-18 zip
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: RecompModTool
+
+      - name: Build mod
+        run: |
+          chmod +x RecompModTool
+          make MOD="$MOD" CC=clang-18 LD=ld.lld-18
+
+      - name: Prepare package
+        run: |
+          mkdir -p "dist/$MOD"
+          cp "build/packages/$MOD/"*.nrm "dist/$MOD/"
+          cp "packages/$MOD/README.md" "packages/$MOD/manifest.json" "dist/$MOD/"
+          if [ -f "packages/$MOD/icon.png" ]; then
+            cp "packages/$MOD/icon.png" "dist/$MOD/"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.mod }}
+          path: dist/${{ matrix.mod }}/
+          if-no-files-found: error
