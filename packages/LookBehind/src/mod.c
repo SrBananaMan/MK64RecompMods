@@ -21,14 +21,14 @@ RECOMP_HOOK("func_80022744") void apply_rearview(void) {
         Camera* camera = &cameras[i];
         Player* player = &gPlayers[i];
 
-        if (!(gControllers[i].button & D_CBUTTONS) ||
+        if (!(gControllers[i].button & L_CBUTTONS) ||
             !(player->type & PLAYER_EXISTS) || !(player->type & PLAYER_HUMAN) ||
             (player->type & (PLAYER_CINEMATIC_MODE | PLAYER_KART_AI | PLAYER_START_SEQUENCE)) ||
             (D_80152300[i] != 1 && D_80152300[i] != 9)) {
             continue;
         }
 
-        // @Recomp Reverse the camera while C-Down is held.
+        // @Recomp Reverse the camera while C-Left is held.
         saved_cameras[i] = *camera;
         rearview_active[i] = 1;
 

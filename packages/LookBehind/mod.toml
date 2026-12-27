@@ -2,8 +2,8 @@
 id = "look_behind"
 version = "1.0.0"
 display_name = "Look Behind"
-description = "Hold C-Down to look behind your kart. Release it to return to the normal camera."
-short_description = "Hold C-Down to look behind you."
+description = "Hold C-Left to look behind your kart. Release it to return to the normal camera."
+short_description = "Hold C-Left to look behind you."
 authors = ["SrBananaMan"]
 game_id = "mk64"
 minimum_recomp_version = "0.0.9"

@@ -1,3 +1,3 @@
 # Look Behind
 
-Hold C-Down to look behind your kart.
+Hold C-Left to look behind your kart.
