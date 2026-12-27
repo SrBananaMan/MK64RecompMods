@@ -180,4 +180,4 @@ elf_path = "../../build/packages/CustomItemRules/mod.elf"
 mod_filename = "CustomItemRules"
 func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
 data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
-additional_files = []
+additional_files = ["thumb.png"]

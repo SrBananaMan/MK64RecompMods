@@ -23,4 +23,4 @@ elf_path = "../../build/packages/MirroredMode/mod.elf"
 mod_filename = "MirroredMode"
 func_reference_syms_file = "../../MarioKart64RecompSyms/mk64.us.syms.toml"
 data_reference_syms_files = ["../../MarioKart64RecompSyms/mk64.us.datasyms.toml"]
-additional_files = []
+additional_files = ["thumb.png"]
